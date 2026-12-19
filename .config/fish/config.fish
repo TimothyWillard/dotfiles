@@ -16,9 +16,12 @@ if test -d /opt/homebrew/bin
     fish_add_path /opt/homebrew/bin
 end
 
-# Cargo fish highlighting/autocomplete
-if test -f "$HOME/.cargo/env.fish"
-    source $HOME/.cargo/env.fish
+# Rust: rustup from Homebrew, plus binaries from `cargo install`
+if test -d /opt/homebrew/opt/rustup/bin
+    fish_add_path /opt/homebrew/opt/rustup/bin
+end
+if test -d "$HOME/.cargo/bin"
+    fish_add_path --append "$HOME/.cargo/bin"
 end
 
 # User ~/.local/bin
